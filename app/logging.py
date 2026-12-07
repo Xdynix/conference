@@ -13,7 +13,6 @@ from pathlib import Path
 
 import sentry_sdk
 from loguru import logger
-from sentry_sdk.integrations.logging import LoggingIntegration
 from sentry_sdk.integrations.loguru import LoguruIntegration
 from sentry_sdk.types import Event, Hint
 lazy from django.conf import settings
@@ -151,14 +150,10 @@ def configure_logging(
                 LoguruIntegration(
                     event_format=lambda _: "{message}",
                     breadcrumb_format=lambda _: "{message}",
-                    capture_sentry_logs=True,
+                    # Off by default; without it, logged errors create no issues.
+                    event_level=logging.ERROR,
                 ),
             ],
-            # Fully disable `LoggingIntegration` to prevent it from monkey-patching
-            # stdlib `callHandlers`. The `LoguruIntegration` above handles event capture
-            # through `loguru`, and the `InterceptHandler` routes all stdlib logging
-            # there.
-            disabled_integrations=[LoggingIntegration],
             before_send=sentry_before_send,
             environment="development" if debug else "production",
             data_collection={
