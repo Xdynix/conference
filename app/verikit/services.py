@@ -70,9 +70,6 @@ class EmailVerificationService:
                 code_hash=code_hash,
                 expire_time=Now() + settings.VERIKIT_EMAIL_CODE_EXPIRY,
             )
-            # Refresh to load database-generated fields (create_time, expire_time with
-            # database functions).
-            email_verification.refresh_from_db()
             cls.send_verification_email(email, code)
             return email_verification
 

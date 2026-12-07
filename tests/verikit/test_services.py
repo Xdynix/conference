@@ -172,22 +172,16 @@ class TestEmailVerificationServiceIssueCode:
 
     def test_uses_database_transaction(
         self,
-        mocker: MockerFixture,
         faker: Faker,
         mock_send: MagicMock,
     ) -> None:
         email = faker.email()
-        mocker.patch.object(
-            EmailVerification,
-            "refresh_from_db",
-            side_effect=Exception("Database error"),
-        )
+        mock_send.side_effect = Exception("Mail error")
 
-        with pytest.raises(Exception, match="Database error"):
+        with pytest.raises(Exception, match="Mail error"):
             EmailVerificationService.issue_code(email)
 
         assert not EmailVerification.objects.filter(email=email).exists()
-        mock_send.assert_not_called()
 
     async def test_concurrent_requests_for_same_email(
         self,

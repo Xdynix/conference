@@ -138,7 +138,6 @@ class TestPasswordResetServiceCreateToken:
 
     def test_uses_database_transaction(
         self,
-        mocker: MockerFixture,
         faker: Faker,
         mock_send_email: MagicMock,
     ) -> None:
@@ -146,20 +145,15 @@ class TestPasswordResetServiceCreateToken:
             username=faker.user_name(),
             email=faker.email(),
         )
-        mocker.patch.object(
-            PasswordResetToken,
-            "refresh_from_db",
-            side_effect=Exception("Database error"),
-        )
+        mock_send_email.side_effect = Exception("Mail error")
 
-        with pytest.raises(Exception, match="Database error"):
+        with pytest.raises(Exception, match="Mail error"):
             PasswordResetService.create_token(
                 user,
                 password_reset_page_url=faker.url(),
             )
 
         assert not PasswordResetToken.objects.filter(user=user).exists()
-        mock_send_email.assert_not_called()
 
     async def test_concurrent_requests_for_same_user(
         self,

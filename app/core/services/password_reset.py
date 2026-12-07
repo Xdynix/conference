@@ -70,9 +70,6 @@ class PasswordResetService:
                 token_hash=token_hash,
                 expire_time=Now() + settings.PASSWORD_RESET_TOKEN_EXPIRY,
             )
-            # Refresh to load database-generated fields (create_time, expire_time with
-            # database functions).
-            password_reset_token.refresh_from_db()
             cls.send_password_reset_email(
                 user,
                 token,
