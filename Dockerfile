@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM debian:trixie-20261104-slim
+FROM debian:trixie-20261123-slim
 
 ARG APP_USER=main
 ARG APP_UID=900
@@ -20,7 +20,7 @@ ENV PATH="${HOME}/.venv/bin:$PATH"
 ENV PYTHONPATH="${HOME}"
 
 # Also the required-version floor under [tool.uv] in pyproject.toml.
-COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /bin/uv
 # UV_CACHE_DIR is required: ENV HOME above moves uv's default cache to
 # $HOME/.cache/uv, which the BuildKit cache mount below would then miss,
 # baking the whole cache into the layer.

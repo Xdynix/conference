@@ -54,7 +54,7 @@ services:
   nginx:
     # Image tags in this file are exact: `up -d` does not re-pull a tag that is already
     # present, so a floating one would never update.
-    image: nginx:1.31.9-alpine
+    image: nginx:1.31.10-alpine
     logging: *default-logging
     environment:
       VIRTUAL_HOST: ${VIRTUAL_HOST:-}
@@ -96,7 +96,7 @@ services:
       - nginx-proxy
 
   litestream:
-    image: litestream/litestream:0.5.18
+    image: litestream/litestream:0.5.19
     profiles: [ "backup" ]
     user: "${APP_UID:-900}"
     logging: *default-logging

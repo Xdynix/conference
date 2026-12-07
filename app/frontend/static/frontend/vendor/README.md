@@ -5,8 +5,8 @@ match upstream.
 
 | Directory | Version | Notes |
 | --- | --- | --- |
-| `alpine/` | 3.17.5 | npm `alpinejs`; `dist/cdn.min.js` saved as `alpine.min.js` |
-| `axios/` | 1.21.1 | |
+| `alpine/` | 3.17.6 | npm `alpinejs`; `dist/cdn.min.js` saved as `alpine.min.js` |
+| `axios/` | 1.22.0 | |
 | `bootstrap/` | 5.3.9 | |
 | `bootstrap-icons/` | 1.13.2 | |
 | `fflate/` | 0.8.3 | the `umd/` build |
