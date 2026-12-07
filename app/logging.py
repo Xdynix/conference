@@ -68,7 +68,7 @@ def sentry_before_send(event: Event, hint: Hint) -> Event | None:  # pragma: no 
 
 
 def traces_sampler(sampling_context: dict[str, object]) -> float:  # pragma: no cover
-    """Drop traces for health checks and static file serving."""
+    """Trace web requests only, minus health checks and static file serving."""
     asgi_scope = sampling_context.get("asgi_scope")
     wsgi_environ = sampling_context.get("wsgi_environ")
     if isinstance(asgi_scope, dict):
@@ -81,7 +81,8 @@ def traces_sampler(sampling_context: dict[str, object]) -> float:  # pragma: no 
         # WSGI PATH_INFO is already app-relative.
         path = wsgi_environ.get("PATH_INFO", "")
     else:
-        return 1.0
+        # Outside a request, every ORM query would be sent as its own root span.
+        return 0
 
     static_url = settings.STATIC_URL.removeprefix(settings.FORCE_SCRIPT_NAME or "")
     if path == "/api/health-status" or path.startswith(static_url):
