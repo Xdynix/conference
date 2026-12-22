@@ -1,7 +1,7 @@
+import json
 from uuid import uuid4
 
 import httpx
-import orjson
 import pytest
 from django.conf import LazySettings
 from respx.router import MockRouter
@@ -35,7 +35,7 @@ class TestVerifyCfTurnstileResponse:
         assert data == response_data
 
         assert mock_verify.call_count == 1
-        assert orjson.loads(mock_verify.calls.last.request.content) == {
+        assert json.loads(mock_verify.calls.last.request.content) == {
             "secret": "test-secret",
             "response": cf_turnstile_response,
         }
@@ -76,7 +76,7 @@ class TestVerifyCfTurnstileResponse:
         assert success is True
 
         assert mock_verify.call_count == 1
-        assert orjson.loads(mock_verify.calls.last.request.content) == {
+        assert json.loads(mock_verify.calls.last.request.content) == {
             "secret": "test-secret",
             "response": cf_turnstile_response,
             "remoteip": remote_ip,
@@ -107,7 +107,7 @@ class TestVerifyCfTurnstileResponse:
         assert mock_verify.call_count == 1
         request = mock_verify.calls.last.request
         assert request.url == custom_url
-        assert orjson.loads(request.content)["secret"] == custom_secret
+        assert json.loads(request.content)["secret"] == custom_secret
 
     async def test_http_error_handling(self, respx_mock: MockRouter) -> None:
         respx_mock.post(DEFAULT_CF_TURNSTILE_VERIFY_URL).mock(
@@ -163,7 +163,7 @@ class TestVerifyCfTurnstileResponse:
         assert mock_verify.call_count == 1
         request = mock_verify.calls.last.request
         assert request.url == "https://test.verify.url/"
-        assert orjson.loads(request.content)["secret"] == "test-secret"
+        assert json.loads(request.content)["secret"] == "test-secret"
 
 
 @pytest.mark.xfail(

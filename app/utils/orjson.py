@@ -1,8 +1,10 @@
+# pydantic-core stands in for orjson for now; see the TODO in pyproject.toml.
+
 from decimal import Decimal
 from typing import Any
 
-import orjson
 from pydantic import HttpUrl
+from pydantic_core import from_json, to_json
 from ulid import ULID
 
 
@@ -18,15 +20,11 @@ def default(obj: Any) -> Any:
 class ORJSONSerializer:
     @classmethod
     def dumps(cls, obj: Any) -> bytes:
-        return orjson.dumps(
-            obj,
-            option=orjson.OPT_UTC_Z,
-            default=default,
-        )
+        return to_json(obj, inf_nan_mode="null", fallback=default)
 
     @classmethod
     def loads(cls, data: bytes) -> Any:
-        return orjson.loads(data)
+        return from_json(data, allow_inf_nan=False)
 
 
 serializer = ORJSONSerializer()

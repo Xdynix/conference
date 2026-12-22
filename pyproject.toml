@@ -18,7 +18,9 @@ dependencies = [
     "magika>=1.0.3",
     "markdown-it-py[linkify]>=4.2.0",
     "nh3>=0.3.7",
-    "orjson>=3.11.9",
+    # TODO: Go back to orjson once a release fixes CVE-2026-111182, CVE-2026-111186,
+    # CVE-2026-111189, and CVE-2026-120506; 3.13.0 has all four. Until then
+    # app/utils/orjson.py uses pydantic-core.
     "pydantic[email]>=2.13.4",
     "python-decouple>=3.8",
     "python-ulid-django>=2.0.0",
