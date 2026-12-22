@@ -9,7 +9,7 @@ match upstream.
 | `axios/` | 1.22.0 | |
 | `bootstrap/` | 5.3.9 | |
 | `bootstrap-icons/` | 1.13.2 | |
-| `fflate/` | 0.8.3 | the `umd/` build |
+| `fflate/` | 0.8.4 | the `umd/` build |
 | `github-markdown-css/` | 5.9.0 | from cdnjs; npm ships no minified build |
-| `highlightjs/` | 11.12.0 | npm `@highlightjs/cdn-assets` |
+| `highlightjs/` | 11.13.0 | npm `@highlightjs/cdn-assets` |
 | `tom-select/` | 2.7.0 | |
