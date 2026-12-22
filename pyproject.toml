@@ -66,8 +66,9 @@ test = [
 ]
 
 [tool.uv]
-# Floor matches the uv image tag in the Dockerfile; raise both together.
-required-version = ">=0.13.13"
+# Dependabot fails while its bundled uv is older than this floor, so raise it only when
+# the project needs a newer uv, not along with the Dockerfile tag.
+required-version = ">=0.13.7"
 default-groups = "all"
 preview-features = ["audit-command"]
 
