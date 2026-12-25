@@ -12,6 +12,7 @@ from django.core.files.storage import FileSystemStorage
 from django.db import models
 from django.test import Client
 from django.utils import timezone
+from faker import Faker
 from loguru import logger
 from post_office.models import Attachment  # noqa: TID251
 from pytest_mock import MockerFixture
@@ -94,6 +95,14 @@ def disable_serve_static(settings: LazySettings) -> None:
 def media_root(tmp_path: Path, settings: LazySettings) -> Path:
     settings.MEDIA_ROOT = tmp_path
     return tmp_path
+
+
+@pytest.fixture
+def faker(faker: Faker, mocker: MockerFixture) -> Faker:
+    """Keep usernames and emails unique within a test, as the database requires."""
+    mocker.patch.object(faker, "user_name", faker.unique.user_name)
+    mocker.patch.object(faker, "email", faker.unique.email)
+    return faker
 
 
 @pytest.fixture
