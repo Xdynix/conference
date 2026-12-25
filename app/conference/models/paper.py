@@ -276,7 +276,7 @@ class PaperSubmission(TimeStampedModel, ULIDModel):
 
     @property
     def display_name(self) -> str:
-        ext = Path(self.file.name).suffix.lower()  # type: ignore[arg-type]
+        ext = Path(self.file.name).suffix.lower()
         return f"{self.paper.code}{ext}"
 
     @classmethod
@@ -368,14 +368,14 @@ class PaperFinal(TimeStampedModel, ULIDModel):
 
     @property
     def display_name(self) -> str:
-        ext = Path(self.source_file.name).suffix.lower()  # type: ignore[arg-type]
+        ext = Path(self.source_file.name).suffix.lower()
         return f"{self.paper.code}{ext}"
 
     @property
     def viewable_display_name(self) -> str | None:
         if not self.viewable_file:
             return None
-        ext = Path(self.viewable_file.name).suffix.lower()  # type: ignore[arg-type]
+        ext = Path(self.viewable_file.name).suffix.lower()
         return f"{self.paper.code}-viewable{ext}"
 
     @classmethod

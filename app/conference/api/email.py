@@ -93,7 +93,7 @@ class AcceptanceLetterRef(AttachmentRefBase):
         if not letter:
             raise ValueError(f"No acceptance letter for paper {self.paper_code}.")
 
-        filename = self.filename or Path(letter.rendered_pdf.name).name  # type: ignore[arg-type]
+        filename = self.filename or Path(letter.rendered_pdf.name).name
         content = await sync_to_async(read_field_file)(letter.rendered_pdf)
         return filename, content
 
@@ -115,7 +115,7 @@ class ReceiptRef(AttachmentRefBase):
         if not receipt:
             raise ValueError(f"No receipt for registration {self.registration_uid}.")
 
-        filename = self.filename or Path(receipt.rendered_pdf.name).name  # type: ignore[arg-type]
+        filename = self.filename or Path(receipt.rendered_pdf.name).name
         content = await sync_to_async(read_field_file)(receipt.rendered_pdf)
         return filename, content
 

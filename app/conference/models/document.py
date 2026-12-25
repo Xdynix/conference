@@ -118,7 +118,7 @@ class PaperProof(Auditable, TimeStampedModel, ULIDModel):
 
     @property
     def display_name(self) -> str:
-        ext = Path(self.file.name).suffix.lower()  # type: ignore[arg-type]
+        ext = Path(self.file.name).suffix.lower()
         return f"{self.paper.code}-proof{ext}"
 
     def audit_resource_info(self) -> AuditResourceInfo:
